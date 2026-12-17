@@ -559,5 +559,10 @@
   "v12.ash-coast.shot2": "Published 0.5.0 QA scenario: the expedition ending and save actions.",
   "v12.title.ash-coast": "Ash Coast",
   "v12.page.ash-coast": "Ash Coast · Bakhtiyar Zikirin",
-  "ash-coast.captured": "The storm frame is from an RC 0.5.0 browser QA context; the ending is from live 0.5.0. RC and release game source match. These are not frames from one natural playthrough."
+  "ash-coast.captured": "The storm frame is from an RC 0.5.0 browser QA context; the ending is from live 0.5.0. RC and release game source match. These are not frames from one natural playthrough.",
+  "keyformHero.city": "Astana",
+  "keyformHero.intro": "I build web tools and interactive 3D interfaces. In Keyform you can customize a keyboard, take it apart layer by layer, and test the keys right in your browser.",
+  "keyformHero.cta": "Try Keyform",
+  "keyformHero.catalog": "All projects",
+  "keyformHero.caption": "75% layout · Exploded view"
 }

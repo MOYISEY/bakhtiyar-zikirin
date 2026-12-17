@@ -5,6 +5,7 @@ import './pages.css';
 import './project-polish.css';
 import './project-showcase.css';
 import './reading.css';
+import './keyform-hero.css';
 import { initPreferences, language, t } from './preferences';
 import { showSceneFallback } from './fallback';
 import { initProjectShowcase } from './project-showcase';
