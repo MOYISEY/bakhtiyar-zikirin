@@ -43,6 +43,18 @@ function header(prefix,page){
 function footer(prefix){return `<footer class="page-footer"><a class="site-internal" href="${prefix}index.html">${text('s002')}</a><div>${ext('https://github.com/MOYISEY','s192')}${internal(prefix+'index.html#contact','v12.contact')}</div><span>2026</span></footer>`;}
 function shell(body,{prefix='',page='home',projectId='',titleKey='s207'}={}){
  let head=fragments.head.replace(/<title[\s\S]*?<\/title>/,`<title data-i18n="${titleKey}">${esc(ru[titleKey])}</title>`).replace('href="./favicon.svg"',`href="${prefix}favicon.svg"`).replace('root.dataset.theme=prefs.theme',"const qp=new URLSearchParams(location.search).get('lang');if(qp&&['ru','kk','en'].includes(qp))prefs.language=qp;root.dataset.theme=prefs.theme");
+ if(page==='home'){
+  const homepage='https://moyisey.github.io/bakhtiyar-zikirin/';
+  head=head.replace(/  <title/,[
+   `  <meta property="og:url" content="${homepage}">`,
+   `  <meta property="og:image" content="${homepage}projects/media/keyform-1.jpg">`,
+   '  <meta property="og:image:type" content="image/jpeg">',
+   '  <meta property="og:image:width" content="1280">',
+   '  <meta property="og:image:height" content="800">',
+   '  <meta property="og:image:alt" content="Keyform: клавиатура 75% в разобранном виде">',
+   '  <title',
+  ].join('\n'));
+ }
  return `<!doctype html><html lang="ru"><head>${head}</head><body data-page="${page}" data-project="${projectId}"><a class="skip-link" href="#main">${text('s001')}</a>${header(prefix,page)}<main id="main" tabindex="-1">${body}</main>${page==='home'?'':footer(prefix)}<script type="module" src="/src/main.ts"></script></body></html>\n`.replace(/[ \t]+$/gm,'');
 }
 function diagram(project){
