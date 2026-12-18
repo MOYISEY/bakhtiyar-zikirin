@@ -1,8 +1,8 @@
 # Бахтияр Зикирин — портфолио
 
-[Публичный сайт](https://moyisey.github.io/bakhtiyar-zikirin/) · [GitHub](https://github.com/MOYISEY/bakhtiyar-zikirin)
+[Главная](https://moyisey.github.io/bakhtiyar-zikirin/) · [Каталог проектов](https://moyisey.github.io/bakhtiyar-zikirin/projects/) · [3D-комната](https://moyisey.github.io/bakhtiyar-zikirin/room/)
 
-Персональное портфолио с кремовым / тёмно-зелёным оформлением: главная, полный каталог и девять самостоятельных страниц проектов. Семь работающих демо показаны собственными свежими снимками, NeuralBrief и Art Portal — явно подписанными схемами по доступным материалам. Картинка и название открывают разбор; отдельная кнопка ведёт в настоящее демо. RU / KK / EN сохраняются при переходах; светлая, тёмная и системная тема; публичное PDF-резюме и разрешённая почта.
+В каталоге 12 проектов: инструменты, 3D и карты, игры и рабочие сервисы. Название открывает разбор проекта, отдельная кнопка ведёт в демо, если оно доступно. На главной можно посмотреть разборку клавиатуры Keyform и перейти в конфигуратор. Сайт поддерживает русский, казахский и английский, сохраняет выбор языка и темы при переходах.
 
 Статический Vite / TypeScript / Three.js, локальные шрифты Onest. Авторская 3D-схема загружается после открытия блока в разделе «Подход», поддерживает клавиатуру, reduced motion и 2D fallback. CSV-пример с trim/undo и настоящим экспортом находится на странице Rowline. В каталоге есть фильтры, на страницах проектов — увеличенная галерея с клавиатурой и кнопками для телефона. При недоступном изображении остаются описание и ссылки. Настройки языка и темы — единственные данные в localStorage. GitHub Pages публикует main /docs. Исторические отчёты ниже помечены версиями; [проверки текущих страниц и изображений](evidence/v12/QA.md) описаны отдельно.
 
@@ -15,7 +15,7 @@ npm run build
 npm run preview -- --port 5191
 ```
 
-Сборка сначала генерирует 11 HTML-файлов из `src/content/`, проверяет TypeScript, затем создаёт `docs/`. Отдельные HTML-страницы открываются напрямую, обновляются и работают без JavaScript. Относительные пути поддерживают подпапку Pages, `.nojekyll` сохраняет статические файлы.
+Сборка генерирует главную, каталог и 12 страниц проектов из `src/content/`, проверяет TypeScript, затем создаёт `docs/` для GitHub Pages. Отдельные HTML-страницы открываются напрямую, обновляются и работают без JavaScript. Относительные пути поддерживают подпапку Pages, `.nojekyll` сохраняет статические файлы.
 
 ## Управление и запасные режимы
 
@@ -80,7 +80,7 @@ node scripts/qa-startup-performance.mjs
 ```
 
 
-## Текущая версия 7
+## История: версия 7
 
 По новой просьбе владельца большой image-блок Rowline и ссылка на полный снимок удалены. Кейс содержит текст и настоящие ссылки; фиксированный интерактивный пример в hero сохранён. Личный игровой проект исключён из сайта, переводов и текущего README. Скриншоты этого проекта удалены из текущих публикуемых файлов; прежние Git-коммиты не переписывались. Отчёты версий 5/6 описывают исторический интерфейс. Актуальные проверки находятся в [evidence/v7/QA.md](evidence/v7/QA.md).
 
@@ -122,6 +122,6 @@ node scripts/qa-quality-media.mjs http://127.0.0.1:5202/ local
 QA_EVIDENCE_VERSION=v13 node scripts/qa-pages.mjs http://127.0.0.1:5202/ smoke
 ```
 
-## Optional professional 3D room
+## 3D-комната
 
-The published `/room/` route is reached from a large, localized homepage preview with a direct entry link. The ordinary portfolio remains the main view, with nine project case pages and dated education/experience. URL language has priority. Audio begins only after explicit entry and respects saved controls. The room additionally stores its local language/audio preferences; it sends no analytics. Source runtime: `public/room/`; Pages output: `docs/room/`, published through the existing `main` / `docs` GitHub Pages process. Public `main` was verified at `41af978` before this update. See [integration evidence and limitations](evidence/room-v7/QA.md).
+[Открыть 3D-комнату](https://moyisey.github.io/bakhtiyar-zikirin/room/). Это отдельный способ посмотреть работы; обычный каталог остаётся доступен и без WebGL2. Звук запускается только после явного входа. Исходники находятся в `public/room/`, опубликованные файлы — в `docs/room/`. [История интеграции и ограничения версии 7](evidence/room-v7/QA.md).
