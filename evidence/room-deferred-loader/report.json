@@ -1,0 +1,323 @@
+{
+  "runs": [
+    {
+      "variant": "baseline",
+      "round": 0,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ready_s": 12.768,
+      "desk_s": 13.031,
+      "full_s": 12.767,
+      "before": {
+        "requests": 81,
+        "encodedBytes": 8836102,
+        "atlasBefore": true
+      },
+      "full": {
+        "encodedBytes": 8836102,
+        "requests": 81,
+        "atlas": [
+          {
+            "start": 1390.6000000005588,
+            "end": 3086.2999999998137,
+            "bytes": 1211256
+          }
+        ]
+      },
+      "stream": {
+        "ready": true,
+        "warming": false,
+        "warmError": null,
+        "skyFallback": false,
+        "phases": {
+          "room": {
+            "status": "ready",
+            "completed": 20,
+            "total": 20,
+            "failed": [],
+            "error": null
+          },
+          "decor": {
+            "status": "ready",
+            "completed": 13,
+            "total": 13,
+            "failed": [],
+            "error": null
+          },
+          "expo": {
+            "status": "ready",
+            "completed": 4,
+            "total": 4,
+            "failed": [],
+            "error": null
+          }
+        }
+      },
+      "window_loaded": true,
+      "asset_ids": [
+        "chair",
+        "lamp",
+        "cabinet",
+        "side_table"
+      ],
+      "page_errors": [],
+      "passed": true
+    },
+    {
+      "variant": "candidate",
+      "round": 0,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ready_s": 7.531,
+      "desk_s": 7.718,
+      "full_s": 11.653,
+      "before": {
+        "requests": 60,
+        "encodedBytes": 5629828,
+        "atlasBefore": false
+      },
+      "full": {
+        "encodedBytes": 8836169,
+        "requests": 81,
+        "atlas": [
+          {
+            "start": 9947,
+            "end": 11354.799999999814,
+            "bytes": 1211256
+          }
+        ]
+      },
+      "stream": {
+        "ready": true,
+        "detailsReady": true,
+        "detailsLoading": false,
+        "warming": false,
+        "warmError": null,
+        "skyFallback": false,
+        "phases": {
+          "room": {
+            "status": "ready",
+            "completed": 20,
+            "total": 20,
+            "failed": [],
+            "error": null
+          },
+          "decor": {
+            "status": "ready",
+            "completed": 13,
+            "total": 13,
+            "failed": [],
+            "error": null
+          },
+          "expo": {
+            "status": "ready",
+            "completed": 4,
+            "total": 4,
+            "failed": [],
+            "error": null
+          }
+        }
+      },
+      "window_loaded": true,
+      "asset_ids": [
+        "chair",
+        "lamp",
+        "cabinet",
+        "side_table"
+      ],
+      "page_errors": [],
+      "passed": true
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ready_s": 6.812,
+      "desk_s": 6.982,
+      "full_s": 10.223,
+      "before": {
+        "requests": 60,
+        "encodedBytes": 5629828,
+        "atlasBefore": false
+      },
+      "full": {
+        "encodedBytes": 8836169,
+        "requests": 81,
+        "atlas": [
+          {
+            "start": 8508,
+            "end": 9924.700000000186,
+            "bytes": 1211256
+          }
+        ]
+      },
+      "stream": {
+        "ready": true,
+        "detailsReady": true,
+        "detailsLoading": false,
+        "warming": false,
+        "warmError": null,
+        "skyFallback": false,
+        "phases": {
+          "room": {
+            "status": "ready",
+            "completed": 20,
+            "total": 20,
+            "failed": [],
+            "error": null
+          },
+          "decor": {
+            "status": "ready",
+            "completed": 13,
+            "total": 13,
+            "failed": [],
+            "error": null
+          },
+          "expo": {
+            "status": "ready",
+            "completed": 4,
+            "total": 4,
+            "failed": [],
+            "error": null
+          }
+        }
+      },
+      "window_loaded": true,
+      "asset_ids": [
+        "chair",
+        "lamp",
+        "cabinet",
+        "side_table"
+      ],
+      "page_errors": [],
+      "passed": true
+    },
+    {
+      "variant": "baseline",
+      "round": 1,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "ready_s": 9.56,
+      "desk_s": 9.794,
+      "full_s": 9.559,
+      "before": {
+        "requests": 81,
+        "encodedBytes": 8836102,
+        "atlasBefore": true
+      },
+      "full": {
+        "encodedBytes": 8836102,
+        "requests": 81,
+        "atlas": [
+          {
+            "start": 1417.4000000003725,
+            "end": 3155.600000000559,
+            "bytes": 1211256
+          }
+        ]
+      },
+      "stream": {
+        "ready": true,
+        "warming": false,
+        "warmError": null,
+        "skyFallback": false,
+        "phases": {
+          "room": {
+            "status": "ready",
+            "completed": 20,
+            "total": 20,
+            "failed": [],
+            "error": null
+          },
+          "decor": {
+            "status": "ready",
+            "completed": 13,
+            "total": 13,
+            "failed": [],
+            "error": null
+          },
+          "expo": {
+            "status": "ready",
+            "completed": 4,
+            "total": 4,
+            "failed": [],
+            "error": null
+          }
+        }
+      },
+      "window_loaded": true,
+      "asset_ids": [
+        "chair",
+        "lamp",
+        "cabinet",
+        "side_table"
+      ],
+      "page_errors": [],
+      "passed": true
+    }
+  ],
+  "fallback": [
+    {
+      "lang": "ru",
+      "pass": true
+    },
+    {
+      "lang": "kk",
+      "pass": true
+    },
+    {
+      "lang": "en",
+      "pass": true
+    }
+  ],
+  "method": "Fresh contexts, no cache, loopback; 10 Mbit/s download and 80 ms latency, 960x720 reduced-motion desktop; same GPU. Byte totals encoded HTTP response body sizes. Mobile emulation, no claim of physical phone. Full assembly and optional failures tested.",
+  "browser": "159.0.8154.113",
+  "touch_failure_retry": {
+    "pass": true,
+    "attempts": {
+      "plant": 2,
+      "atlas": 2
+    },
+    "stream": {
+      "ready": true,
+      "detailsReady": true,
+      "detailsLoading": false,
+      "warming": false,
+      "warmError": null,
+      "skyFallback": false,
+      "phases": {
+        "room": {
+          "status": "ready",
+          "completed": 20,
+          "total": 20,
+          "failed": [],
+          "error": null
+        },
+        "decor": {
+          "status": "ready",
+          "completed": 13,
+          "total": 13,
+          "failed": [],
+          "error": null
+        },
+        "expo": {
+          "status": "ready",
+          "completed": 4,
+          "total": 4,
+          "failed": [],
+          "error": null
+        }
+      }
+    },
+    "viewport": "390x844 touch emulation",
+    "page_errors": []
+  },
+  "normal_motion": {
+    "pass": true,
+    "atlas_requests": 1,
+    "no_page_errors": true,
+    "entry_exit_reentry": true
+  },
+  "core_retry": {
+    "pass": true,
+    "attempts": 2
+  },
+  "passed": true
+}
