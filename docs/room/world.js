@@ -16,7 +16,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 export async function createWorld(renderer,camera){
  const scene=new T.Scene();scene.background=new T.Color('#a8bac2');const daylight=createDaylight(scene,camera);
- const stream=createStreaming();let changed=()=>{},studioReady=false,warming=false,warmError=null,warmPromise=null,allPromise=null,skyFallback=false,windowRoot=null;
+ const stream=createStreaming();let changed=()=>{},studioReady=false,warming=false,warmError=null,warmPromise=null,allPromise=null,detailsLoading=false,detailsReady=false,skyFallback=false,windowRoot=null;
  const loader=new T.TextureLoader(),objects=[],assetInfo=[],colliders=[],localizedLabels=[];let architecture=true;
  let allowAssembly;const entrancePrepared=new Promise(resolve=>allowAssembly=resolve);
  const assembly={};const materialCopies=new Map();
@@ -287,27 +287,35 @@ export async function createWorld(renderer,camera){
   const [{createExpo},sky,treeAtlas,trunkAsset,skylineAsset]=await Promise.all([import('./expo.js'),stream.texture('expo','assets/urban_facade/sky.webp',true).catch(()=>{skyFallback=true;return fallbackSky()}),stream.texture('expo','assets/exterior/tree-atlas.webp',true),stream.model('expo','assets/exterior/tree-trunk.glb'),stream.model('expo','assets/exterior/skyline.glb')]);
   assembly.expo=()=>{exterior=createExpo(scene,sky,treeAtlas,trunkAsset.scene,skylineAsset.scene);exterior.bakeReflections(renderer);daylight.prepare();scene.updateMatrixWorld(true);changed();};
  })}
+ function assemble(name){if(assembly[name]){const build=assembly[name];build();delete assembly[name]}}
+ function nextVisibleFrame(){
+  if(window.sliceFatal)return Promise.resolve(false);
+  return new Promise(resolve=>requestAnimationFrame(()=>resolve(!window.sliceFatal)));
+ }
  async function warm(){if(warmPromise)return warmPromise;warmPromise=(async()=>{
-  await entrancePrepared;warming=true;changed();
-  // Keep the already rendered entrance visible while the final scene is assembled.
-  await new Promise(resolve=>setTimeout(resolve,0));
-  for(const name of ['room','decor','expo'])if(assembly[name]){const build=assembly[name];delete assembly[name];build()}
-  daylight.update();scene.updateMatrixWorld(true);
-  // Upload and compile before the door opens, without delaying the first corridor frame.
-  const textures=new Set();scene.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[])for(const value of Object.values(m))if(value?.isTexture)textures.add(value)});
-  let i=0;for(const t of textures){renderer.initTexture(t);if(++i%3===0)await new Promise(r=>setTimeout(r,0))}
+  await entrancePrepared;if(!await nextVisibleFrame())return false;warming=true;changed();
+  assemble('room');daylight.update();scene.updateMatrixWorld(true);
   if(renderer.compileAsync)await renderer.compileAsync(scene,camera);else renderer.compile(scene,camera);
-  // Finish one real frame, including shadow programs, before opening the entry gate.
-  daylight.update();exterior?.update?.(camera);scene.updateMatrixWorld(true);renderer.render(scene,camera);
-  // Prepare representative interior/shadow variants behind the HTML loading screen.
-  const savedCamera=camera.clone(),savedDoor=door.rotation.y;
-  try{door.rotation.y=1.77;for(const [position,lookAt]of [[[0,1.57,3.3],[0,1.3,-2]],[[.65,1.6,1.5],[-.12,1.09,-2]],[[-.18,1.6,.8],[-12,1.95,-5]]]){camera.position.fromArray(position);camera.lookAt(...lookAt);camera.updateMatrixWorld(true);daylight.update();exterior?.update?.(camera);scene.updateMatrixWorld(true);renderer.render(scene,camera);await new Promise(resolve=>requestAnimationFrame(resolve))}}
-  finally{camera.copy(savedCamera);door.rotation.y=savedDoor;camera.updateMatrixWorld(true);daylight.update();exterior?.update?.(camera);scene.updateMatrixWorld(true);renderer.render(scene,camera)}
-  studioReady=true;warming=false;changed();
- })().catch(error=>{warming=false;warmPromise=null;warmError=error.message;changed()});return warmPromise}
- function prepare(all=false){loadRoom();if(all&&!allPromise){allPromise=Promise.all([loadRoom(),loadDecor(),loadExpo()]).then(results=>{if(results.every(Boolean))return warm()})}}
- function retry(){if(warmError){warmError=null;warm();return}stream.retry();allPromise=null;prepare(true)}
- function inspectStream(){return{ready:studioReady,warming,warmError,skyFallback,phases:stream.inspect()}}
+  if(window.sliceFatal){warming=false;return false}
+  renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);
+  studioReady=true;warming=false;changed();return true;
+ })().catch(error=>{warming=false;warmPromise=null;warmError=error.message;changed();return false});return warmPromise}
+ function prepare(details=false){
+  const core=loadRoom().then(ok=>ok&&warm());
+  if(!details)return core;
+  if(!allPromise){detailsLoading=true;changed();allPromise=(async()=>{
+   if(!await core||!await nextVisibleFrame())return false;
+   let ready=true;
+   for(const [name,load] of [['decor',loadDecor],['expo',loadExpo]]){
+    if(!await nextVisibleFrame())return false;
+    if(await load()&&await nextVisibleFrame()){try{assemble(name)}catch(error){ready=false;stream.markFailed(name,error)}}else ready=false;
+   }
+   detailsReady=ready;return ready;
+  })().finally(()=>{detailsLoading=false;changed()})}
+  return allPromise;
+ }
+ function retry(){if(detailsLoading||warming||(!warmError&&!Object.values(stream.inspect()).some(phase=>phase.status==='error')))return;warmError=null;stream.retry();allPromise=null;return prepare(studioReady)}
+ function inspectStream(){return{ready:studioReady,detailsReady,detailsLoading,warming,warmError,skyFallback,phases:stream.inspect()}}
  stream.onChange(()=>changed());
  // Physical colliders use the same transformed meshes as the rendered walls/doors.
  const probe=new T.Vector3(),closest=new T.Vector3();

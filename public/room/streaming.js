@@ -34,5 +34,5 @@ export function createStreaming(){
  function run(name,fn){const s=phases[name];if(s.promise)return s.promise;s.status='loading';s.error=null;s.failed.clear();listener();s.promise=fn().then(()=>{s.status='ready';listener();return true}).catch(error=>{s.status='error';s.error=error.message||'Asset unavailable';listener();return false});return s.promise}
  function retry(){for(const s of Object.values(phases))if(s.status==='error'){s.promise=null;s.status='idle';s.error=null}listener()}
  const inspect=()=>Object.fromEntries(Object.entries(phases).map(([name,s])=>[name,{status:s.status,completed:s.done.size,total:s.total,failed:[...s.failed],error:s.error}]));
- return{texture,model,run,retry,inspect,onChange(fn){listener=fn},notify(){listener()},phases};
+ return{texture,model,run,retry,inspect,markFailed(name,error){const s=phases[name];s.status='error';s.error=error.message||'Assembly unavailable';listener()},onChange(fn){listener=fn},notify(){listener()},phases};
 }

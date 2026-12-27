@@ -28,17 +28,19 @@ function streamStatus(){
  // the assembled exterior and still respects the existing gesture/mute controls.
  const raining=!!world.exterior?.weather;if(audio.raining!==raining)audio.setRain(raining);
  const state=world.inspectStream(),box=$('#stream-status');box.hidden=state.ready;
+ const detailError=Object.entries(state.phases).some(([name,p])=>name!=='room'&&p.status==='error');
  const names={room:L('Комната','Бөлме','Room'),decor:L('Предметы','Заттар','Objects'),expo:L('Вид из окна','Терезе көрінісі','Window view')};
  $('#stream-message').hidden=true;$('#stream-retry').hidden=true;
  if(state.ready&&state.skyFallback){document.querySelector('main').append(box);box.hidden=false;$('#stream-message').hidden=false;$('#stream-message').textContent=L('Небо не загрузилось — показан запасной фон.','Аспан жүктелмеді — қосалқы фон көрсетілді.','The sky could not load — a fallback is shown.')}
+ if(state.ready&&detailError){document.querySelector('main').append(box);box.hidden=false;$('#stream-message').hidden=false;$('#stream-retry').hidden=false;$('#stream-retry').disabled=state.detailsLoading;$('#stream-message').textContent=L('Часть деталей не загрузилась. Комната доступна.','Кейбір бөлшектер жүктелмеді. Бөлме қолжетімді.','Some details did not load. The room is still available.');$('#stream-retry').textContent=L('Повторить','Қайталау','Retry details')}
  for(const [name,p]of Object.entries(state.phases)){const row=$('#stream-'+name);row.hidden=p.status==='idle'||state.ready;row.querySelector('span').textContent=names[name]+' · '+p.completed+'/'+p.total;row.querySelector('progress').max=p.total;row.querySelector('progress').value=p.completed;row.querySelector('progress').ariaLabel=names[name]}
  $('#scene').setAttribute('aria-busy',String(!state.ready));
- if(state.ready&&fullSceneAt===null)fullSceneAt=performance.now();
+ if(state.detailsReady&&fullSceneAt===null)fullSceneAt=performance.now();
  window.sliceLoading?.(state);
 }
 world.onChange(()=>{dirty=true;streamStatus()});window.sliceRetry=()=>world.retry();$('#stream-retry').onclick=window.sliceRetry;
-// Downloads start during entry compilation; assembly waits for its first frame.
-world.prepare(true);
+// Core assets start early; nonessential layers wait until the visitor enters.
+world.prepare();let detailsRequested=false;
 let cordGuideShown=false;try{cordGuideShown=sessionStorage.getItem('office-cord-guide')==='seen'}catch{}
 // Raycast surfaces and semantic buttons feed a single tooltip renderer.
 const needsTouchContext=id=>['cube','robot','orbit','drawer-resume'].includes(id)||id.startsWith('wall-');
@@ -255,6 +257,7 @@ function frame(time){const dt=Math.min((time-last)/1000,.04);last=time;cameraDel
  if(pointer?.kind!=='lamp'){pullVelocity+=(-pull*180-pullVelocity*22)*dt;pull=clamp(pull+pullVelocity*dt,0,.12);if(pull<.0001&&Math.abs(pullVelocity)<.002){pull=pullVelocity=0}}
  drawer=reduced.matches?drawerTarget:T.MathUtils.damp(drawer,drawerTarget,14,dt);if(Math.abs(drawer-drawerTarget)<.0001)drawer=drawerTarget;world.setDrawer(drawer);if(reduced.matches){cabinet=cabinetTarget;cabinetVelocity=0}else{const x=cabinet-cabinetTarget,c=cabinetVelocity+6*x,e=Math.exp(-6*dt);cabinet=cabinetTarget+(x+c*dt)*e;cabinetVelocity=(cabinetVelocity-6*c*dt)*e;if(cabinet<0||cabinet>1){cabinet=clamp(cabinet,0,1);cabinetVelocity=0}if(Math.abs(cabinet-cabinetTarget)<.0001&&Math.abs(cabinetVelocity)<.0001){cabinet=cabinetTarget;cabinetVelocity=0}}world.setCabinet(cabinet);
  world.cordLine.scale.y=1+pull/.4;world.cordLine.position.y=-(.4+pull)/2;world.cordGrip.position.y=-.434-pull;world.cord.rotation.z=reduced.matches?0:pullVelocity*.025;world.cover.rotation.z=folder*1.95;world.taskLight.intensity=14*brightness;if(world.lightSurface){const mats=Array.isArray(world.lightSurface.material)?world.lightSurface.material:[world.lightSurface.material];for(const m of mats)if(m.emissive)m.emissiveIntensity=brightness*1.2}
+ if(!detailsRequested&&world.studioReady&&progress>.85){detailsRequested=true;world.prepare(true)}
  const weatherMoving=world.exterior?.weather?.animate(dt,camera,reduced.matches||rainPaused||api.hold);
  // Rain changes shader time only. Retain the last settled camera, billboard
  // transforms and shadow maps until input, motion, resize or asset changes.
@@ -271,7 +274,7 @@ window.__SLICE__={geometry:()=>world.geometryReport(),inspect:()=>({firstFrameAt
 // Explicit review-only capture mode freezes scene state, not just CSS animation.
 if(captureMode)window.__SLICE__.capture=async({view='corridor',yaw=0,pitch=0,x=0,z=0,assetsReady=true,baked=true,lampOn=true,referenceFraming=false,drawerOpen=false,cabinetOpen=false,drawerAmount=null,cabinetAmount=null,entranceAngle=null,cameraPose=null}={})=>{
  if(view==='education'){view='drawer';drawerOpen=true}
- if(assetsReady){world.prepare(true);const start=performance.now();while(!world.studioReady){if(performance.now()-start>90000)throw Error('Capture assets failed or timed out');await new Promise(r=>setTimeout(r,50))}}
+ if(assetsReady&&!await world.prepare(true))throw Error('Capture assets failed');
  captureReferenceFraming=referenceFraming;captureFrozen=true;doorNear=false;api.hold=false;viewName=view==='corridor'?'desk':view;progress=target=view==='corridor'?0:1;lookX=clamp(yaw,-1.2,1.2);lookY=clamp(pitch,-.45,.5);moveX=clamp(x,-.55,.65);moveZ=clamp(z,-.35,.8);folder=folderTarget=0;pull=pullVelocity=0;light=lampOn;brightness=lampOn?1:0;pointer=null;preExit=false;cameraStarted=false;
  world.cordLine.scale.y=1;world.cordLine.position.y=-.2;world.cordGrip.position.y=-.434;world.cord.rotation.z=world.cover.rotation.z=0;world.taskLight.intensity=lampOn?14:0;world.windowBake(baked);if(world.lightSurface)for(const m of Array.isArray(world.lightSurface.material)?world.lightSurface.material:[world.lightSurface.material])if(m.emissive)m.emissiveIntensity=brightness*1.2;
  cabinetVelocity=0;cabinet=cabinetTarget=typeof cabinetAmount==='number'?clamp(cabinetAmount,0,1):cabinetOpen?1:0;world.setCabinet(cabinet);drawer=drawerTarget=typeof drawerAmount==='number'?clamp(drawerAmount,0,1):drawerOpen?1:0;world.setDrawer(drawer);
