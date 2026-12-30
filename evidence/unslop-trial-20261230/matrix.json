@@ -1,0 +1,167 @@
+{
+  "checks": 338,
+  "measurements": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "lang": "ru",
+      "roomBottom": 595,
+      "roomFont": "14px",
+      "previewTop": 701
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "lang": "kk",
+      "roomBottom": 645,
+      "roomFont": "14px",
+      "previewTop": 751
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "lang": "en",
+      "roomBottom": 571,
+      "roomFont": "14px",
+      "previewTop": 677
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "lang": "ru",
+      "roomBottom": 595,
+      "roomFont": "14px",
+      "previewTop": 701
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "lang": "kk",
+      "roomBottom": 645,
+      "roomFont": "14px",
+      "previewTop": 751
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "lang": "en",
+      "roomBottom": 571,
+      "roomFont": "14px",
+      "previewTop": 677
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "ru",
+      "roomBottom": 594,
+      "roomFont": "14px",
+      "previewTop": 656
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "kk",
+      "roomBottom": 618,
+      "roomFont": "14px",
+      "previewTop": 680
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "en",
+      "roomBottom": 594,
+      "roomFont": "14px",
+      "previewTop": 656
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ru",
+      "roomBottom": 594,
+      "roomFont": "14px",
+      "previewTop": 656
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "kk",
+      "roomBottom": 618,
+      "roomFont": "14px",
+      "previewTop": 680
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "en",
+      "roomBottom": 594,
+      "roomFont": "14px",
+      "previewTop": 656
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "lang": "ru",
+      "roomBottom": 638,
+      "roomFont": "14px",
+      "previewTop": 204
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "lang": "kk",
+      "roomBottom": 638,
+      "roomFont": "14px",
+      "previewTop": 204
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "lang": "en",
+      "roomBottom": 638,
+      "roomFont": "14px",
+      "previewTop": 204
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "lang": "ru",
+      "roomBottom": 638,
+      "roomFont": "14px",
+      "previewTop": 204
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "lang": "kk",
+      "roomBottom": 638,
+      "roomFont": "14px",
+      "previewTop": 204
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "lang": "en",
+      "roomBottom": 638,
+      "roomFont": "14px",
+      "previewTop": 204
+    }
+  ]
+}

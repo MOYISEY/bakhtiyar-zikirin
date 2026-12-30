@@ -7,9 +7,13 @@
 .keyform-intro-actions .primary-link{min-height:44px;gap:.45rem;padding:.7rem .95rem}
 .keyform-intro-actions svg,.keyform-intro-links svg{flex:none}.keyform-intro-links{gap:0 .85rem;margin-top:.55rem}
 .keyform-intro-links .text-link,.keyform-intro-actions .text-link{display:inline-flex;align-items:center;gap:.3rem;min-height:44px}
-.keyform-intro-frame{padding:clamp(.38rem,1vw,.85rem);border:1px solid var(--line);background:var(--paper)}
+.keyform-intro-links .text-link{font-size:.8rem}
+.keyform-intro-links .room-preview-link{font-size:.875rem;font-weight:600;color:var(--teal);border-color:currentColor}
+.keyform-intro-frame{display:block;position:relative;padding:clamp(.38rem,1vw,.85rem);border:1px solid var(--line);background:var(--paper)}
+.keyform-intro-frame:hover,.keyform-intro-frame:focus-visible{border-color:var(--teal)}
+.keyform-intro-frame .hero-preview-icon{position:absolute;right:.75rem;bottom:.75rem;display:grid;place-items:center;width:2rem;height:2rem;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:1rem}
 .keyform-intro-frame img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 .keyform-intro-figure figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.45rem;margin-top:.7rem}.keyform-intro-figure figcaption span{text-align:right}
-@media(max-width:760px){.hero.home-hero.keyform-home-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "image" "utilities";gap:1.15rem;padding-block:1.6rem 2.5rem}.keyform-home-hero h1{font-size:clamp(2.55rem,13vw,4.3rem)}.keyform-intro-text{margin-top:.9rem}.keyform-intro-actions{margin-top:1rem}.keyform-intro-figure figcaption{font-size:.65rem}}
+@media(max-width:760px){.hero.home-hero.keyform-home-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "utilities" "image";gap:1.15rem;padding-block:1.6rem 2.5rem}.keyform-home-hero h1{font-size:clamp(2.55rem,13vw,4.3rem)}.keyform-intro-text{margin-top:.9rem}.keyform-intro-actions{margin-top:1rem}.keyform-intro-figure figcaption{font-size:.65rem}}
 
-@media(max-width:760px){.keyform-intro-links{margin-top:0}}
+@media(max-width:760px){.keyform-intro-links{margin-top:0}.keyform-intro-links .text-link{font-size:.875rem}}
